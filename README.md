@@ -13,8 +13,8 @@ Construido con arquitectura modular orientada al dominio, precisión financiera 
 | **Backend API** | Python 3.12, Django 5.1, Django REST Framework 3.15, `drf-spectacular` (OpenAPI 3), `django-filter`, `django-extensions` |
 | **Motor Documental PDF** | `WeasyPrint` + Plantillas HTML5/CSS3 paginadas A4 (`quote.html`, `receipt.html`) |
 | **Persistencia & Caché** | PostgreSQL 16 (`Decimal` estricto, constraints relacionales y bloqueos `FOR UPDATE`) + Redis 7 |
-| **Calidad & Testing** | `pytest`, `pytest-django`, `pytest-cov` |
-| **Frontend** | React 18, TypeScript 5, Vite 6, Tailwind CSS 3, Lucide Icons |
+| **Calidad & Testing** | Backend: `pytest`, `pytest-django`, `pytest-cov` · Frontend: `vitest`, `@testing-library/react`, `eslint` |
+| **Frontend** | React 18, TypeScript 5 (`strict: true`), Vite 6, Tailwind CSS 3, `@tanstack/react-query`, `axios`, `lucide-react` |
 | **Infraestructura** | Docker, Docker Compose y `Makefile` reproducible en un solo comando |
 
 ---
