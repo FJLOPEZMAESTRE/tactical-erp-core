@@ -1,0 +1,20 @@
+# ==============================================================================
+# TACTICAL ERP CORE — BACKEND DEPENDENCIES (Python 3.12+)
+# ==============================================================================
+Django>=5.1,<5.2
+djangorestframework>=3.15.2,<3.16
+drf-spectacular>=0.27.2,<0.29
+django-filter>=24.3,<25.0
+django-cors-headers>=4.6.0,<5.0
+django-extensions>=3.2.3,<4.0
+psycopg[binary]>=3.2.3,<3.3
+redis>=5.2.0,<6.0
+django-redis>=5.4.0,<6.0
+weasyprint>=63.0,<65.0
+gunicorn>=23.0.0,<24.0
+python-dotenv>=1.0.1,<2.0
+
+# --- Testing & Quality ---
+pytest>=8.3.3,<9.0
+pytest-django>=4.9.0,<5.0
+pytest-cov>=6.0.0,<7.0

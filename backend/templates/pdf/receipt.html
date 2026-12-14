@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Recibo de Abono {{ payment.receipt_number }}</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 18mm 20mm 18mm;
+      @bottom-right {
+        content: "Recibo Oficial {{ payment.receipt_number }}";
+        font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+        font-size: 8.5pt;
+        color: #64748b;
+      }
+      @bottom-left {
+        content: "{{ company_name }} — RIF {{ company_tax_id }}";
+        font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+        font-size: 8.5pt;
+        color: #64748b;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.5;
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 3px solid #065f46;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+
+    .brand-title {
+      font-size: 15.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #0f172a;
+      margin: 0 0 4px 0;
+    }
+
+    .brand-meta {
+      font-size: 8.5pt;
+      color: #475569;
+      margin: 0;
+    }
+
+    .receipt-box {
+      text-align: right;
+    }
+
+    .receipt-tag {
+      display: inline-block;
+      background-color: #065f46;
+      color: #ffffff;
+      font-size: 8.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 3px;
+    }
+
+    .receipt-number {
+      font-size: 14pt;
+      font-weight: 700;
+      color: #065f46;
+      margin: 6px 0 2px 0;
+    }
+
+    .highlight-banner {
+      background-color: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .amount-label {
+      font-size: 8.5pt;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #047857;
+    }
+
+    .amount-usd {
+      font-size: 18pt;
+      font-weight: 700;
+      color: #064e3b;
+    }
+
+    .amount-local {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #047857;
+      text-align: right;
+    }
+
+    table.detail-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 22px;
+    }
+
+    table.detail-table th {
+      background-color: #f1f5f9;
+      color: #334155;
+      text-align: left;
+      width: 36%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 9pt;
+      font-weight: 700;
+    }
+
+    table.detail-table td {
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 9.5pt;
+    }
+
+    .section-title {
+      font-size: 9.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #1e293b;
+      margin: 18px 0 8px 0;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 4px;
+    }
+
+    table.balance-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 24px;
+    }
+
+    table.balance-table th,
+    table.balance-table td {
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 9.2pt;
+    }
+
+    table.balance-table thead th {
+      background-color: #1e293b;
+      color: #ffffff;
+      text-transform: uppercase;
+      font-size: 8.3pt;
+    }
+
+    table.balance-table td.num,
+    table.balance-table th.num {
+      text-align: right;
+    }
+
+    .remaining-highlight {
+      background-color: #fef3c7;
+      font-weight: 700;
+    }
+
+    .paid-full-highlight {
+      background-color: #d1fae5;
+      font-weight: 700;
+    }
+
+    .footer-note {
+      font-size: 8.5pt;
+      color: #475569;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 4px;
+    }
+
+    .signatures {
+      margin-top: 44px;
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .signatures td {
+      width: 50%;
+      text-align: center;
+      font-size: 8.5pt;
+      color: #475569;
+    }
+
+    .sig-line {
+      width: 70%;
+      margin: 0 auto 6px auto;
+      border-top: 1px solid #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1 class="brand-title">{{ company_name }}</h1>
+      <p class="brand-meta">
+        RIF: <strong>{{ company_tax_id }}</strong> | Tel: {{ company_phone }}<br />
+        {{ company_address }}
+      </p>
+    </div>
+    <div class="receipt-box">
+      <span class="receipt-tag">Comprobante de Abono</span>
+      <div class="receipt-number">{{ payment.receipt_number }}</div>
+      <div class="brand-meta">
+        Fecha Pago: <strong>{{ payment.created_at|date:"d/m/Y H:i" }}</strong><br />
+        Impreso: {{ generated_at|date:"d/m/Y H:i" }}
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-banner">
+    <div>
+      <div class="amount-label">Monto Recibido y Verificado</div>
+      <div class="amount-usd">${{ payment.amount_usd }} USD</div>
+    </div>
+    <div class="amount-local">
+      Equivalente Moneda Local: Bs. {{ payment.amount_local_currency }} VES<br />
+      <span style="font-size: 8.5pt; font-weight: 400;">
+        Tasa Cambiaria Congelada: 1 USD = Bs. {{ payment.exchange_rate_applied }}
+      </span>
+    </div>
+  </div>
+
+  <div class="section-title">1. Identificación del Cliente y Transacción</div>
+  <table class="detail-table">
+    <tr>
+      <th>Cliente / Razón Social</th>
+      <td><strong>{{ client.name }}</strong> (RIF: {{ client.tax_id }})</td>
+    </tr>
+    <tr>
+      <th>Orden de Producción Asociada</th>
+      <td><strong>{{ order.code }}</strong> — Estado actual: {{ order.get_status_display }}</td>
+    </tr>
+    <tr>
+      <th>Método de Pago</th>
+      <td>{{ payment.get_payment_method_display }}</td>
+    </tr>
+    <tr>
+      <th>Referencia Bancaria / Confirmación</th>
+      <td>{{ payment.reference_code|default:"Pago presencial en caja" }}</td>
+    </tr>
+    <tr>
+      <th>Tasa Cambiaria Aplicada</th>
+      <td>Bs. {{ payment.exchange_rate_applied }} VES por 1.00 USD (Congelada al registro)</td>
+    </tr>
+  </table>
+
+  <div class="section-title">2. Estado de Cuenta de la Orden {{ order.code }}</div>
+  <table class="balance-table">
+    <thead>
+      <tr>
+        <th>Concepto Financiero</th>
+        <th class="num">Monto (USD)</th>
+        <th class="num">Referencia en VES (a Tasa Aplicada)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Valor Total de la Orden de Producción</td>
+        <td class="num">${{ order_total_usd }}</td>
+        <td class="num">—</td>
+      </tr>
+      <tr>
+        <td>Abonos Anteriores Acumulados</td>
+        <td class="num">${{ previous_paid_usd }}</td>
+        <td class="num">—</td>
+      </tr>
+      <tr>
+        <td><strong>Abono Actual ({{ payment.receipt_number }})</strong></td>
+        <td class="num"><strong>${{ payment.amount_usd }}</strong></td>
+        <td class="num"><strong>Bs. {{ payment.amount_local_currency }}</strong></td>
+      </tr>
+      <tr>
+        <td>Total Abonado Acumulado</td>
+        <td class="num">${{ total_paid_usd }}</td>
+        <td class="num">—</td>
+      </tr>
+      <tr class="{% if remaining_balance_usd == 0 %}paid-full-highlight{% else %}remaining-highlight{% endif %}">
+        <td>SALDO RESTANTE POR LIQUIDAR ({{ order.payment_status }})</td>
+        <td class="num">${{ remaining_balance_usd }} USD</td>
+        <td class="num">Bs. {{ remaining_balance_local }} VES</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="footer-note">
+    <strong>Constancia de Congelamiento Cambiario:</strong> Este recibo certifica la recepción conforme del abono arriba descrito. La tasa cambiaria de <strong>Bs. {{ payment.exchange_rate_applied }}</strong> queda congelada de forma inmutable para esta operación bajo redondeo financiero estricto.
+  </div>
+
+  <table class="signatures">
+    <tr>
+      <td>
+        <div class="sig-line"></div>
+        <strong>Tesorería y Administración</strong><br />
+        {{ company_name }}
+      </td>
+      <td>
+        <div class="sig-line"></div>
+        <strong>Recibido Conforme por Cliente</strong><br />
+        {{ client.name }}
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
